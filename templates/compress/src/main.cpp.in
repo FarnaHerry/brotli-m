@@ -12,7 +12,7 @@ int main() {
                               BROTLI_MODE_TEXT, input.size(),
                               reinterpret_cast<const std::uint8_t*>(input.data()),
                               &encoded_size, compressed.data()) != bm::BROTLI_TRUE) {
-        std::println(stderr, "brotli compress failed");
+        std::println(std::cerr, "brotli compress failed");
         return 1;
     }
     compressed.resize(encoded_size);
@@ -23,7 +23,7 @@ int main() {
                                 reinterpret_cast<std::uint8_t*>(restored.data())) !=
         BROTLI_DECODER_RESULT_SUCCESS ||
         decoded_size != input.size() || restored != input) {
-        std::println(stderr, "brotli decompress failed");
+        std::println(std::cerr, "brotli decompress failed");
         return 2;
     }
     std::println("brotli {:x}: {} -> {} -> {} bytes", BrotliEncoderVersion(),
