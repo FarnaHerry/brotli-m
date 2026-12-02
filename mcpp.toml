@@ -1,0 +1,42 @@
+# Module wrapper; upstream API preserved. Policy: mcpp-index/docs/mwrap.md.
+[package]
+namespace   = "mcpplibs.mwrap"
+name        = "brotli"
+version     = "1.2.1"
+description = "Brotli 1.2.1 C++23 modules for mcpp (import mcpplibs.mwrap.brotli;): encoder, decoder and shared dictionary API over compat.brotli, with header constants in mcpplibs::mwrap::brotli::macros"
+license     = "Apache-2.0"
+authors     = ["mcpp-community"]
+repo        = "https://github.com/FarnaHerry/brotli-m"
+platforms   = ["linux", "macos", "windows"]
+
+[targets.brotli]
+kind = "lib"
+
+[build]
+sources      = ["src/*.cppm"]
+include_dirs = ["include"]
+
+[dependencies]
+compat.brotli = "1.2.1"
+
+[test]
+discover = ["tests/*.cpp"]
+
+[package.metadata.mwrap]
+upstream-version = "1.2.1"
+
+[[runtime.deploy]]
+from = "LICENSE"
+to   = "licenses/brotli"
+
+[[runtime.deploy]]
+from = "NOTICE"
+to   = "licenses/brotli"
+
+[[runtime.deploy]]
+from = "upstream/brotli/README.md"
+to   = "licenses/brotli/upstream/brotli"
+
+[[runtime.deploy]]
+from = "upstream/brotli/LICENSE"
+to   = "licenses/brotli/upstream/brotli"

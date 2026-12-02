@@ -1,0 +1,4 @@
+[template]
+description  = "Brotli compression with import mcpplibs.mwrap.brotli: one-shot compress and decompress round-trip"
+default      = true
+post_message = "Run `mcpp run` to execute the Brotli round-trip example."

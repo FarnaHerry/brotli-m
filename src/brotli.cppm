@@ -1,0 +1,127 @@
+// mcpplibs.mwrap.brotli --- Brotli 1.2.1 as a C++23 module over compat.brotli.
+module;
+#include <brotli/types.h>
+#include <brotli/shared_dictionary.h>
+#include <brotli/decode.h>
+#include <brotli/encode.h>
+
+export module mcpplibs.mwrap.brotli;
+
+export import mcpplibs.mwrap.brotli.macros;
+
+export {
+// types.h
+using ::brotli_alloc_func;
+using ::brotli_free_func;
+
+// shared_dictionary.h
+using ::BrotliSharedDictionaryStruct;
+using ::BrotliSharedDictionary;
+using ::BrotliSharedDictionaryType;
+using ::BROTLI_SHARED_DICTIONARY_RAW;
+using ::BROTLI_SHARED_DICTIONARY_SERIALIZED;
+using ::BrotliSharedDictionaryCreateInstance;
+using ::BrotliSharedDictionaryDestroyInstance;
+using ::BrotliSharedDictionaryAttach;
+
+// decode.h
+using ::BrotliDecoderStateStruct;
+using ::BrotliDecoderState;
+using ::BrotliDecoderResult;
+using ::BROTLI_DECODER_RESULT_ERROR;
+using ::BROTLI_DECODER_RESULT_SUCCESS;
+using ::BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT;
+using ::BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT;
+using ::BrotliDecoderErrorCode;
+using ::BROTLI_DECODER_NO_ERROR;
+using ::BROTLI_DECODER_SUCCESS;
+using ::BROTLI_DECODER_NEEDS_MORE_INPUT;
+using ::BROTLI_DECODER_NEEDS_MORE_OUTPUT;
+using ::BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_NIBBLE;
+using ::BROTLI_DECODER_ERROR_FORMAT_RESERVED;
+using ::BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_META_NIBBLE;
+using ::BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_ALPHABET;
+using ::BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_SAME;
+using ::BROTLI_DECODER_ERROR_FORMAT_CL_SPACE;
+using ::BROTLI_DECODER_ERROR_FORMAT_HUFFMAN_SPACE;
+using ::BROTLI_DECODER_ERROR_FORMAT_CONTEXT_MAP_REPEAT;
+using ::BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_1;
+using ::BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_2;
+using ::BROTLI_DECODER_ERROR_FORMAT_TRANSFORM;
+using ::BROTLI_DECODER_ERROR_FORMAT_DICTIONARY;
+using ::BROTLI_DECODER_ERROR_FORMAT_WINDOW_BITS;
+using ::BROTLI_DECODER_ERROR_FORMAT_PADDING_1;
+using ::BROTLI_DECODER_ERROR_FORMAT_PADDING_2;
+using ::BROTLI_DECODER_ERROR_FORMAT_DISTANCE;
+using ::BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH;
+using ::BROTLI_DECODER_ERROR_COMPOUND_DICTIONARY;
+using ::BROTLI_DECODER_ERROR_DICTIONARY_NOT_SET;
+using ::BROTLI_DECODER_ERROR_INVALID_ARGUMENTS;
+using ::BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MODES;
+using ::BROTLI_DECODER_ERROR_ALLOC_TREE_GROUPS;
+using ::BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MAP;
+using ::BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_1;
+using ::BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_2;
+using ::BROTLI_DECODER_ERROR_ALLOC_BLOCK_TYPE_TREES;
+using ::BROTLI_DECODER_ERROR_UNREACHABLE;
+using ::BrotliDecoderParameter;
+using ::BROTLI_DECODER_PARAM_DISABLE_RING_BUFFER_REALLOCATION;
+using ::BROTLI_DECODER_PARAM_LARGE_WINDOW;
+using ::BrotliDecoderSetParameter;
+using ::BrotliDecoderAttachDictionary;
+using ::BrotliDecoderCreateInstance;
+using ::BrotliDecoderDestroyInstance;
+using ::BrotliDecoderDecompress;
+using ::BrotliDecoderDecompressStream;
+using ::BrotliDecoderHasMoreOutput;
+using ::BrotliDecoderTakeOutput;
+using ::BrotliDecoderIsUsed;
+using ::BrotliDecoderIsFinished;
+using ::BrotliDecoderGetErrorCode;
+using ::BrotliDecoderErrorString;
+using ::BrotliDecoderVersion;
+using ::brotli_decoder_metadata_start_func;
+using ::brotli_decoder_metadata_chunk_func;
+using ::BrotliDecoderSetMetadataCallbacks;
+
+// encode.h
+using ::BrotliEncoderMode;
+using ::BROTLI_MODE_GENERIC;
+using ::BROTLI_MODE_TEXT;
+using ::BROTLI_MODE_FONT;
+using ::BrotliEncoderOperation;
+using ::BROTLI_OPERATION_PROCESS;
+using ::BROTLI_OPERATION_FLUSH;
+using ::BROTLI_OPERATION_FINISH;
+using ::BROTLI_OPERATION_EMIT_METADATA;
+using ::BrotliEncoderParameter;
+using ::BROTLI_PARAM_MODE;
+using ::BROTLI_PARAM_QUALITY;
+using ::BROTLI_PARAM_LGWIN;
+using ::BROTLI_PARAM_LGBLOCK;
+using ::BROTLI_PARAM_DISABLE_LITERAL_CONTEXT_MODELING;
+using ::BROTLI_PARAM_SIZE_HINT;
+using ::BROTLI_PARAM_LARGE_WINDOW;
+using ::BROTLI_PARAM_NPOSTFIX;
+using ::BROTLI_PARAM_NDIRECT;
+using ::BROTLI_PARAM_STREAM_OFFSET;
+using ::BrotliEncoderStateStruct;
+using ::BrotliEncoderState;
+using ::BrotliEncoderSetParameter;
+using ::BrotliEncoderCreateInstance;
+using ::BrotliEncoderDestroyInstance;
+using ::BrotliEncoderPreparedDictionaryStruct;
+using ::BrotliEncoderPreparedDictionary;
+using ::BrotliEncoderPrepareDictionary;
+using ::BrotliEncoderDestroyPreparedDictionary;
+using ::BrotliEncoderAttachPreparedDictionary;
+using ::BrotliEncoderMaxCompressedSize;
+using ::BrotliEncoderCompress;
+using ::BrotliEncoderCompressStream;
+using ::BrotliEncoderIsFinished;
+using ::BrotliEncoderHasMoreOutput;
+using ::BrotliEncoderTakeOutput;
+using ::BrotliEncoderEstimatePeakMemoryUsage;
+using ::BrotliEncoderGetPreparedDictionarySize;
+using ::BrotliEncoderVersion;
+}

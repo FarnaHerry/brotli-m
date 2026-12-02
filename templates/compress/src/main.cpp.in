@@ -1,0 +1,32 @@
+import std;
+import mcpplibs.mwrap.brotli;
+
+namespace bm = mcpplibs::mwrap::brotli::macros;
+
+int main() {
+    const std::string input = "Brotli C++23 module compression round-trip payload. "
+                              "Brotli C++23 module compression round-trip payload.";
+    std::vector<std::uint8_t> compressed(BrotliEncoderMaxCompressedSize(input.size()));
+    std::size_t encoded_size = compressed.size();
+    if (BrotliEncoderCompress(bm::BROTLI_DEFAULT_QUALITY, bm::BROTLI_DEFAULT_WINDOW,
+                              BROTLI_MODE_TEXT, input.size(),
+                              reinterpret_cast<const std::uint8_t*>(input.data()),
+                              &encoded_size, compressed.data()) != bm::BROTLI_TRUE) {
+        std::println(stderr, "brotli compress failed");
+        return 1;
+    }
+    compressed.resize(encoded_size);
+
+    std::string restored(input.size(), '\0');
+    std::size_t decoded_size = restored.size();
+    if (BrotliDecoderDecompress(compressed.size(), compressed.data(), &decoded_size,
+                                reinterpret_cast<std::uint8_t*>(restored.data())) !=
+        BROTLI_DECODER_RESULT_SUCCESS ||
+        decoded_size != input.size() || restored != input) {
+        std::println(stderr, "brotli decompress failed");
+        return 2;
+    }
+    std::println("brotli {:x}: {} -> {} -> {} bytes", BrotliEncoderVersion(),
+                 input.size(), compressed.size(), decoded_size);
+    return 0;
+}

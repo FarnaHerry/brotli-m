@@ -1,0 +1,13 @@
+brotli-m: C++ module wrapper
+Copyright (c) 2026 mcpp-community contributors
+
+The wrapper contributions are licensed under the Apache License, Version 2.0.
+Upstream code, copied interfaces and dependencies retain their original
+licenses and copyright notices. Brotli is distributed under the MIT License:
+
+  Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Its original README and license are retained in upstream/brotli/. The library
+itself is provided by compat.brotli from the same release, and the macros of
+include/mwrap/brotli/macros.hpp are upstream's definitions. Provenance and
+checksums are recorded in upstream/documents.json.
