@@ -12,25 +12,25 @@ The upstream C API is preserved unchanged over `compat.brotli` 1.2.1, compiled i
 
 ## Modules
 
-- `import mcpplibs.mwrap.brotli;`: encoder, decoder, shared dictionary API, and re-exported macros
-- `import mcpplibs.mwrap.brotli.macros;`: `BROTLI_TRUE`, `BROTLI_DEFAULT_QUALITY`, `BROTLI_DEFAULT_WINDOW`, `BROTLI_MAKE_UINT64_T` … in `mcpplibs::mwrap::brotli::macros`
+- `import farnaherry.mwrap.brotli;`: encoder, decoder, shared dictionary API, and re-exported macros
+- `import farnaherry.mwrap.brotli.macros;`: `BROTLI_TRUE`, `BROTLI_DEFAULT_QUALITY`, `BROTLI_DEFAULT_WINDOW`, `BROTLI_MAKE_UINT64_T` … in `farnaherry::mwrap::brotli::macros`
 
 > More Modules API -> [Usage and API](docs/usage.md)
 
 ## Getting started
 
 ```sh
-mcpp new brotli-demo --template mcpplibs.mwrap.brotli@1.2.1
+mcpp new brotli-demo --template farnaherry.mwrap.brotli@1.2.1
 cd brotli-demo
 mcpp run
 ```
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.brotli = "1.2.1"
+farnaherry.mwrap.brotli = "1.2.1"
 ```
 
-When mixing `#include <mwrap/brotli/macros.hpp>` with `import mcpplibs.mwrap.brotli;`, place all `#include` directives before the first `import`.
+When mixing `#include <mwrap/brotli/macros.hpp>` with `import farnaherry.mwrap.brotli;`, place all `#include` directives before the first `import`.
 
 ## License
 

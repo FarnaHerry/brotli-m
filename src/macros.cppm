@@ -1,5 +1,5 @@
-// mcpplibs.mwrap.brotli.macros --- Brotli's header constants, type macros, and
-// helper macros in mcpplibs::mwrap::brotli::macros.
+// farnaherry.mwrap.brotli.macros --- Brotli's header constants, type macros, and
+// helper macros in farnaherry::mwrap::brotli::macros.
 module;
 #include <brotli/types.h>
 #include <brotli/decode.h>
@@ -46,9 +46,9 @@ inline constexpr uint64_t call_BROTLI_MAKE_UINT64_T(uint32_t high, uint32_t low)
 #undef BROTLI_DEFAULT_MODE
 #undef BROTLI_MAKE_UINT64_T
 
-export module mcpplibs.mwrap.brotli.macros;
+export module farnaherry.mwrap.brotli.macros;
 
-export namespace mcpplibs::mwrap::brotli::macros {
+export namespace farnaherry::mwrap::brotli::macros {
 using BROTLI_BOOL = mwrap_brotli_capture::type_BROTLI_BOOL;
 inline constexpr auto BROTLI_TRUE = mwrap_brotli_capture::value_BROTLI_TRUE;
 inline constexpr auto BROTLI_FALSE = mwrap_brotli_capture::value_BROTLI_FALSE;
@@ -68,4 +68,4 @@ inline constexpr auto BROTLI_DEFAULT_MODE = mwrap_brotli_capture::value_BROTLI_D
 inline constexpr uint64_t BROTLI_MAKE_UINT64_T(uint32_t high, uint32_t low) {
     return mwrap_brotli_capture::call_BROTLI_MAKE_UINT64_T(high, low);
 }
-}  // namespace mcpplibs::mwrap::brotli::macros
+}  // namespace farnaherry::mwrap::brotli::macros

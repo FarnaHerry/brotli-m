@@ -12,25 +12,25 @@
 
 ## Modules
 
-- `import mcpplibs.mwrap.brotli;`：编码器、解码器、共享字典 API 及重导出的宏映射
-- `import mcpplibs.mwrap.brotli.macros;`：`BROTLI_TRUE`、`BROTLI_DEFAULT_QUALITY`、`BROTLI_DEFAULT_WINDOW`、`BROTLI_MAKE_UINT64_T` 等（位于 `mcpplibs::mwrap::brotli::macros`）
+- `import farnaherry.mwrap.brotli;`：编码器、解码器、共享字典 API 及重导出的宏映射
+- `import farnaherry.mwrap.brotli.macros;`：`BROTLI_TRUE`、`BROTLI_DEFAULT_QUALITY`、`BROTLI_DEFAULT_WINDOW`、`BROTLI_MAKE_UINT64_T` 等（位于 `farnaherry::mwrap::brotli::macros`）
 
 > More Modules API -> [模块与 API](docs/usage.md)
 
 ## 快速开始
 
 ```sh
-mcpp new brotli-demo --template mcpplibs.mwrap.brotli@1.2.1
+mcpp new brotli-demo --template farnaherry.mwrap.brotli@1.2.1
 cd brotli-demo
 mcpp run
 ```
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.brotli = "1.2.1"
+farnaherry.mwrap.brotli = "1.2.1"
 ```
 
-同一翻译单元同时 `#include <mwrap/brotli/macros.hpp>` 与 `import mcpplibs.mwrap.brotli;` 时，须将所有 `#include` 置于首个 `import` 之前。
+同一翻译单元同时 `#include <mwrap/brotli/macros.hpp>` 与 `import farnaherry.mwrap.brotli;` 时，须将所有 `#include` 置于首个 `import` 之前。
 
 ## 许可
 

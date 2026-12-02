@@ -1,13 +1,13 @@
-// mcpplibs.mwrap.brotli --- Brotli 1.2.1 as a C++23 module over compat.brotli.
+// farnaherry.mwrap.brotli --- Brotli 1.2.1 as a C++23 module over compat.brotli.
 module;
 #include <brotli/types.h>
 #include <brotli/shared_dictionary.h>
 #include <brotli/decode.h>
 #include <brotli/encode.h>
 
-export module mcpplibs.mwrap.brotli;
+export module farnaherry.mwrap.brotli;
 
-export import mcpplibs.mwrap.brotli.macros;
+export import farnaherry.mwrap.brotli.macros;
 
 export {
 // types.h

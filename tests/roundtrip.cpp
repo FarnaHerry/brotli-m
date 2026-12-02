@@ -1,7 +1,7 @@
 import std;
-import mcpplibs.mwrap.brotli;
+import farnaherry.mwrap.brotli;
 
-namespace bm = mcpplibs::mwrap::brotli::macros;
+namespace bm = farnaherry::mwrap::brotli::macros;
 
 int main() {
     const std::string payload = "hello brotli module! hello brotli module! hello brotli module!";
